@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111018">
+<title>PicBattle AI — Compare your photos</title>
+<style>
+:root{--bg:#111018;--panel:#1b1925;--panel2:#242132;--text:#f7f5ff;--muted:#aaa5bd;--purple:#9a7cff;--purple2:#c0adff;--line:#393448;--good:#72d9a0;--warn:#ffcf70}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#39275f 0,transparent 38%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif;min-height:100vh}
+button,select{font:inherit}button{cursor:pointer}.wrap{width:min(100% - 28px,760px);margin:auto;padding:20px 0 44px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:38px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:20px;letter-spacing:-.7px}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,#b59aff,#6545cb);display:grid;place-items:center;box-shadow:0 8px 26px #8d6aff45}.logo svg{width:22px}.navright{display:flex;gap:8px;align-items:center}.lang,.ghost{border:1px solid var(--line);color:var(--text);background:#ffffff08;border-radius:12px;padding:9px 12px;font-weight:700}
+.hero{text-align:center;margin:0 auto 25px;max-width:600px}.eyebrow{display:inline-flex;align-items:center;gap:7px;border:1px solid #7157b455;background:#8e6cff18;color:#d6caff;border-radius:99px;padding:7px 11px;font-size:11px;font-weight:800;letter-spacing:1.1px}.dot{width:7px;height:7px;border-radius:50%;background:#b79aff;box-shadow:0 0 12px #b79aff}.hero h1{font-size:clamp(34px,8vw,54px);line-height:1.04;letter-spacing:-2px;margin:17px 0 12px}.gradient{background:linear-gradient(90deg,#fff,#c6b5ff 70%,#9a7cff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);line-height:1.65;font-size:15px;margin:0 auto;max-width:480px}
+.panel{background:linear-gradient(145deg,#211e2d,#191722);border:1px solid var(--line);border-radius:23px;padding:18px;box-shadow:0 18px 55px #0003;margin-top:18px}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.sectionhead h2{font-size:16px;margin:0}.counter{font-size:12px;color:var(--muted);background:#ffffff0b;padding:6px 9px;border-radius:99px}
+.drop{border:1.5px dashed #7864ae;border-radius:18px;background:linear-gradient(135deg,#9a7cff12,#ffffff03);padding:27px 14px;text-align:center;transition:.2s}.drop.drag{background:#9a7cff25;border-color:#c0adff}.uploadicon{width:52px;height:52px;border-radius:17px;background:#9a7cff20;color:#c4b2ff;display:grid;place-items:center;margin:0 auto 12px}.uploadicon svg{width:26px}.drop strong{display:block;font-size:15px}.drop p{color:var(--muted);font-size:12px;margin:7px 0 14px}.primary{border:0;border-radius:13px;background:linear-gradient(100deg,#a78bfa,#7957e8);color:white;font-weight:800;padding:13px 18px;box-shadow:0 8px 22px #8a69ef30}.primary:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}.hint{font-size:11px;color:var(--muted);margin-top:12px}
+.settings{display:grid;grid-template-columns:1fr;gap:14px;margin-top:19px}.field label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:8px}.field select{width:100%;background:#15131d;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px}
+.previewgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:15px}.photo{position:relative;border:1px solid var(--line);border-radius:15px;overflow:hidden;background:#111;min-width:0}.photo img{width:100%;height:145px;object-fit:cover;display:block}.photo .pname{padding:9px 9px 10px;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#e9e5f5}.remove{position:absolute;right:7px;top:7px;border:0;background:#100e17d9;color:#fff;border-radius:9px;width:28px;height:28px;font-size:17px}
+.analyze{width:100%;margin-top:16px;padding:15px}.privacy{display:flex;align-items:flex-start;gap:8px;color:var(--muted);font-size:11px;line-height:1.5;margin-top:13px}.privacy svg{width:15px;flex:none;color:var(--good)}
+.results{display:none}.winner{border:1px solid #8b72d5;border-radius:17px;overflow:hidden;background:#171421}.winner img{width:100%;max-height:300px;object-fit:contain;background:#0c0b11;display:block}.winnerbody{padding:15px}.winnerlabel{color:var(--good);font-size:11px;font-weight:900;letter-spacing:1px}.score{font-size:35px;font-weight:900;letter-spacing:-1px;margin:4px 0}.score small{font-size:13px;color:var(--muted);font-weight:600}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.metric{background:#ffffff08;border:1px solid #ffffff0c;border-radius:12px;padding:11px}.metric span{font-size:11px;color:var(--muted)}.metric b{display:block;margin-top:5px;font-size:17px}.ranklist{display:grid;gap:9px;margin-top:13px}.rank{display:flex;align-items:center;gap:10px;padding:9px;background:#ffffff07;border-radius:13px}.rank img{width:54px;height:54px;object-fit:cover;border-radius:9px}.rankinfo{min-width:0;flex:1}.rankinfo b{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rankinfo span{font-size:11px;color:var(--muted)}.rankscore{font-weight:900;color:#d0c1ff}
+.disclaimer{font-size:11px;color:var(--muted);line-height:1.6;margin-top:14px;padding:12px;background:#ffffff06;border-radius:12px}.foot{text-align:center;color:#817b93;font-size:11px;margin-top:24px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#f2efff;color:#211936;padding:11px 15px;border-radius:12px;font-size:12px;font-weight:700;display:none;z-index:4;max-width:90%}
+[dir=rtl] .sectionhead,[dir=rtl] nav{direction:rtl}[dir=rtl] .remove{right:auto;left:7px}
+@media(min-width:600px){.wrap{padding-top:28px}.settings{grid-template-columns:1fr 1fr}.previewgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.photo img{height:160px}.panel{padding:23px}.hero{margin-bottom:32px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+ <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 19"/></svg></div><span>PicBattle <span class="gradient">AI</span></span></div>
+ <div class="navright"><button class="lang" id="langBtn" type="button">عربي</button></div>
+</nav>
+<header class="hero">
+ <div class="eyebrow"><i class="dot"></i><span data-en="SMART PHOTO COMPARISON" data-ar="مقارنة ذكية للصور">SMART PHOTO COMPARISON</span></div>
+ <h1 data-en="Which photo <span class='gradient'>wins?</span>" data-ar="أنهي صورة <span class='gradient'>الأفضل؟</span>">Which photo <span class="gradient">wins?</span></h1>
+ <p data-en="Upload your photos. Get a clear ranking based on image quality, lighting and composition." data-ar="ارفع صورك واحصل على ترتيب واضح حسب جودة التصوير والإضاءة والتكوين.">Upload your photos. Get a clear ranking based on image quality, lighting and composition.</p>
+</header>
+<main>
+<section class="panel">
+ <div class="sectionhead"><h2 data-en="01 · Add your photos" data-ar="01 · أضف صورك">01 · Add your photos</h2><span class="counter" id="counter">0 / 10</span></div>
+ <div class="drop" id="drop">
+  <div class="uploadicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></div>
+  <strong data-en="Drop photos here" data-ar="اسحب الصور هنا">Drop photos here</strong>
+  <p data-en="Choose 2 to 10 images · JPG, PNG or WEBP" data-ar="اختار من صورتين إلى 10 صور · JPG أو PNG أو WEBP">Choose 2 to 10 images · JPG, PNG or WEBP</p>
+  <button class="primary" id="chooseBtn" type="button" data-en="Choose photos" data-ar="اختار الصور">Choose photos</button>
+  <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+  <div class="hint" data-en="Your photos stay on this device in this demo." data-ar="صورك بتفضل على جهازك في النسخة التجريبية دي.">Your photos stay on this device in this demo.</div>
+ </div>
+ <div class="previewgrid" id="preview"></div>
+ <div class="settings">
+  <div class="field"><label for="category" data-en="Photo category" data-ar="نوع الصور">Photo category</label>
+   <select id="category">
+    <option value="general" data-en="All kinds" data-ar="كل أنواع الصور">All kinds</option>
+    <option value="cars" data-en="Cars & vehicles" data-ar="عربيات ومركبات">Cars & vehicles</option>
+    <option value="food" data-en="Food" data-ar="أكل">Food</option>
+    <option value="nature" data-en="Nature & travel" data-ar="طبيعة وسفر">Nature & travel</option>
+    <option value="products" data-en="Products" data-ar="منتجات">Products</option>
+    <option value="people" data-en="People — photo quality only" data-ar="أشخاص — جودة التصوير فقط">People — photo quality only</option>
+    <option value="art" data-en="Art & creative" data-ar="فن وإبداع">Art & creative</option>
+   </select>
+  </div>
+  <div class="field"><label for="goal" data-en="What matters most?" data-ar="إيه الأهم بالنسبة لك؟">What matters most?</label>
+   <select id="goal">
+    <option value="balanced" data-en="Balanced quality" data-ar="جودة متوازنة">Balanced quality</option>
+    <option value="sharp" data-en="Sharpness & detail" data-ar="الوضوح والتفاصيل">Sharpness & detail</option>
+    <option value="light" data-en="Lighting & exposure" data-ar="الإضاءة والتعريض">Lighting & exposure</option>
+    <option value="composition" data-en="Composition & framing" data-ar="التكوين وزاوية التصوير">Composition & framing</option>
+   </select>
+  </div>
+ </div>
+ <button class="primary analyze" id="analyzeBtn" disabled data-en="Analyze my photos" data-ar="حلّل صوري">Analyze my photos</button>
+ <div class="privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg><span data-en="Privacy first: this prototype analyzes images locally in your browser. Nothing is uploaded to a server." data-ar="الخصوصية أولاً: النسخة دي بتحلل الصور محلياً على متصفحك، ومش بترفعها على أي خادم.">Privacy first: this prototype analyzes images locally in your browser. Nothing is uploaded to a server.</span></div>
+</section>
+<section class="panel results" id="results">
+ <div class="sectionhead"><h2 data-en="02 · Your results" data-ar="02 · النتيجة">02 · Your results</h2><button class="ghost" id="resetBtn" data-en="Start over" data-ar="ابدأ من جديد">Start over</button></div>
+ <div class="winner" id="winner"></div>
+ <div class="metrics" id="metrics"></div>
+ <h3 style="font-size:14px;margin:19px 0 8px" data-en="Full ranking" data-ar="ترتيب كل الصور">Full ranking</h3>
+ <div class="ranklist" id="ranklist"></div>
+ <div class="disclaimer" data-en="Prototype note: these are estimated technical image-quality scores calculated in your browser, not an AI opinion or a judgment of people. A real AI analysis service will be connected in a later version." data-ar="ملاحظة: الدرجات دي تقدير تقني لجودة الصورة محسوب على جهازك، وليست حكماً من ذكاء اصطناعي أو تقييماً للأشخاص. هنضيف تحليل AI حقيقي في مرحلة لاحقة.">Prototype note: these are estimated technical image-quality scores calculated in your browser, not an AI opinion or a judgment of people. A real AI analysis service will be connected in a later version.</div>
+</section>
+</main>
+<div class="foot">PICBATTLE AI · <span data-en="A better way to compare photos" data-ar="طريقة أذكى لمقارنة الصور">A better way to compare photos</span></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);let files=[],lang='en',urls=[];
+const words=(en,ar)=>lang==='ar'?ar:en;
+function setLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';$('#langBtn').textContent=lang==='ar'?'English':'عربي';document.querySelectorAll('[data-en]').forEach(el=>{const v=el.getAttribute('data-'+lang);if(v!==null)el.innerHTML=v});}
+$('#langBtn').onclick=()=>{lang=lang==='en'?'ar':'en';setLang();};
+function toast(msg){$('#toast').textContent=msg;$('#toast').style.display='block';setTimeout(()=>$('#toast').style.display='none',2400)}
+function render(){urls.forEach(URL.revokeObjectURL);urls=[];$('#preview').innerHTML='';files.forEach((f,i)=>{let u=URL.createObjectURL(f);urls.push(u);let d=document.createElement('div');d.className='photo';d.innerHTML=`<img alt="Selected photo ${i+1}" src="${u}"><button class="remove" aria-label="Remove photo" data-i="${i}">×</button><div class="pname"></div>`;d.querySelector('.pname').textContent=f.name;$('#preview').append(d)});$('#counter').textContent=`${files.length} / 10`;$('[data-en="Choose photos"]')?.toggleAttribute('disabled',files.length>=10);$('#analyzeBtn').disabled=files.length<2;}
+function addFiles(list){let incoming=[...list].filter(f=>/^image\/(jpeg|png|webp)$/.test(f.type));if(incoming.length!==list.length)toast(words('Some files were skipped. Use JPG, PNG or WEBP.','تم تجاهل بعض الملفات. استخدم JPG أو PNG أو WEBP.'));for(let f of incoming){if(files.length>=10)break;if(f.size>12*1024*1024){toast(words('Each image must be under 12 MB.','حجم كل صورة لازم يكون أقل من 12 ميجابايت.'));continue}files.push(f)}if(files.length>=10&&incoming.length>10)toast(words('Maximum 10 photos.','الحد الأقصى 10 صور.'));render();}
+$('#chooseBtn').onclick=()=>$('#fileInput').click();$('#fileInput').onchange=e=>{addFiles(e.target.files);e.target.value='';};
+$('#preview').onclick=e=>{let b=e.target.closest('[data-i]');if(b){files.splice(+b.dataset.i,1);render()}};
+['dragenter','dragover'].forEach(ev=>$('#drop').addEventListener(ev,e=>{e.preventDefault();$('#drop').classList.add('drag')}));
+['dragleave','drop'].forEach(ev=>$('#drop').addEventListener(ev,e=>{e.preventDefault();$('#drop').classList.remove('drag')}));
+$('#drop').addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+function loadImage(file){return new Promise((resolve,reject)=>{let im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{URL.revokeObjectURL(u);resolve(im)};im.onerror=()=>{URL.revokeObjectURL(u);reject()};im.src=u})}
+async function score(file){let im=await loadImage(file),max=240,scale=Math.min(1,max/Math.max(im.width,im.height)),w=Math.max(1,Math.round(im.width*scale)),h=Math.max(1,Math.round(im.height*scale)),c=document.createElement('canvas');c.width=w;c.height=h;let x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,w,h);let a=x.getImageData(0,0,w,h).data,gray=new Float32Array(w*h),sum=0,sum2=0;for(let i=0,p=0;i<a.length;i+=4,p++){let g=.2126*a[i]+.7152*a[i+1]+.0722*a[i+2];gray[p]=g;sum+=g;sum2+=g*g}let mean=sum/(w*h),variance=Math.max(0,sum2/(w*h)-mean*mean),contrast=Math.sqrt(variance),edge=0,n=0;for(let y=1;y<h-1;y++)for(let xx=1;xx<w-1;xx++){let p=y*w+xx;edge+=Math.abs(gray[p+1]-gray[p-1])+Math.abs(gray[p+w]-gray[p-w]);n++}let sharp=n?edge/(2*n):0;let exposure=Math.max(0,100-Math.abs(mean-128)*.78);let detail=Math.min(100,Math.sqrt(file.size/Math.max(1,im.width*im.height))*520);let sharpness=Math.min(100,sharp*1.65);let contrastScore=Math.min(100,contrast*1.25);let resolution=Math.min(100,Math.sqrt(im.width*im.height)/30);let goal=$('#goal').value;let score=goal==='sharp'?.55*sharpness+.2*resolution+.15*contrastScore+.1*exposure:goal==='light'?.55*exposure+.2*contrastScore+.15*sharpness+.1*resolution:goal==='composition'?.2*contrastScore+.2*exposure+.2*sharpness+.4*resolution:.3*sharpness+.25*exposure+.2*contrastScore+.25*resolution;return{file,im,score:Math.round(Math.max(1,Math.min(99,score))),sharpness:Math.round(sharpness),exposure:Math.round(exposure),contrast:Math.round(contrastScore),resolution:Math.round(resolution)}}
+$('#analyzeBtn').onclick=async()=>{if(files.length<2)return;$('#analyzeBtn').disabled=true;$('#analyzeBtn').textContent=words('Analyzing…','جاري التحليل…');try{let results=await Promise.all(files.map(score));results.sort((a,b)=>b.score-a.score);let w=results[0],u=URL.createObjectURL(w.file);$('#winner').innerHTML=`<img src="${u}" alt="Top ranked photo"><div class="winnerbody"><div class="winnerlabel">${words('TOP PHOTO','أفضل صورة')}</div><div class="score">${w.score}<small> / 100</small></div><b>${words('Highest estimated technical quality','أعلى تقدير لجودة التصوير')}</b></div>`;$('#metrics').innerHTML=[['Sharpness',w.sharpness,'الوضوح'],['Lighting',w.exposure,'الإضاءة'],['Contrast',w.contrast,'التباين'],['Resolution',w.resolution,'الدقة']].map(m=>`<div class="metric"><span>${words(m[0],m[2])}</span><b>${m[1]}/100</b></div>`).join('');$('#ranklist').innerHTML='';results.forEach((r,i)=>{let u=URL.createObjectURL(r.file),d=document.createElement('div');d.className='rank';d.innerHTML=`<img src="${u}" alt=""><div class="rankinfo"><b></b><span>${i===0?words('Top result','المركز الأول'):words('Rank','الترتيب')+' '+(i+1)}</span></div><div class="rankscore">${r.score}</div>`;d.querySelector('b').textContent=r.file.name;$('#ranklist').append(d)});$('#results').style.display='block';$('#results').scrollIntoView({behavior:'smooth',block:'start'});}catch(e){toast(words('Could not read one of the images.','تعذر قراءة إحدى الصور.'))}finally{$('#analyzeBtn').disabled=false;$('#analyzeBtn').textContent=words('Analyze my photos','حلّل صوري')}}
+$('#resetBtn').onclick=()=>{$('#results').style.display='none';files=[];render();window.scrollTo({top:0,behavior:'smooth'})};
+setLang();render();
+</script>
+</body></html>
